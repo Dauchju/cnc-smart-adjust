@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>CNC Smart Adjust</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#152238;--panel2:#1d2d46;--line:#30445f;--text:#f3f7fc;--muted:#a8b7ca;--blue:#38bdf8;--green:#4ade80;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#111d30);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);min-height:100vh}
+header{padding:22px max(20px,calc((100vw - 900px)/2));border-bottom:1px solid var(--line);background:#080f1b}
+.brand{font-weight:850;letter-spacing:.06em;font-size:clamp(1.25rem,4vw,1.8rem);color:var(--blue)}.sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+main{max-width:900px;margin:28px auto;padding:0 18px}.hero{margin-bottom:22px}.eyebrow{color:var(--blue);font-size:.76rem;font-weight:750;letter-spacing:.12em}.hero h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:8px 0}.hero p{color:var(--muted);margin:0;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}.card{background:rgba(21,34,56,.96);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 28px #0002}.card h2{font-size:1.1rem;margin:0 0 8px}.muted{color:var(--muted);font-size:.92rem;line-height:1.5}
+label{display:block;font-weight:650;margin:18px 0 8px}input{width:100%;padding:15px;border:1px solid #536982;border-radius:10px;background:#0b1525;color:white;font-size:1.15rem;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #38bdf833}
+button{border:0;border-radius:10px;padding:14px 18px;font-weight:750;font-size:1rem;cursor:pointer}.primary{background:#0284c7;color:white;width:100%;margin-top:14px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);margin-top:10px;width:100%}
+.result{display:none}.result.show{display:block}.result-head{color:var(--green);font-size:1.35rem;font-weight:800;margin:8px 0 14px}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail{background:#0c1728;border:1px solid var(--line);padding:12px;border-radius:10px}.detail small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:5px}.detail strong{font-size:1rem}.notice{border-left:4px solid var(--amber);padding:10px 12px;background:#332a16;color:#fce7b2;border-radius:6px;font-size:.82rem;line-height:1.45;margin-top:16px}
+footer{max-width:900px;margin:26px auto;padding:18px;color:#71839a;font-size:.8rem;text-align:center}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.result{min-height:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">CNC SMART ADJUST</div><div class="sub">Sistema de diagnóstico y apoyo para ajustes CNC</div></header>
+<main>
+<section class="hero"><div class="eyebrow">VERSIÓN INICIAL · DEMOSTRACIÓN</div><h1>Diagnóstico de cotas</h1><p>Busca una cota para consultar la información asociada. Esta versión contiene únicamente un registro ficticio de prueba.</p></section>
+<div class="grid">
+<section class="card">
+<h2>Buscar cota</h2><p class="muted">Ingresa el número de la cota que presenta desviación.</p>
+<form id="searchForm">
+<label for="cota">Número de cota</label>
+<input id="cota" type="number" min="1" step="1" placeholder="Ej. 30" inputmode="numeric" required>
+<button class="primary" type="submit">BUSCAR DIAGNÓSTICO</button>
+<button class="secondary" type="reset">LIMPIAR</button>
+</form>
+</section>
+<section class="card result" id="result" aria-live="polite">
+<h2>Resultado de búsqueda</h2><div class="result-head" id="resultTitle"></div><div id="resultBody" class="muted"></div>
+<div class="notice">ATENCIÓN: dato ilustrativo, no validado para producción. No realices ajustes en una máquina con esta recomendación. Los datos reales deberán cargarse y validarse con Ingeniería/Manufactura.</div>
+</section>
+</div>
+</main>
+<footer>CNC Smart Adjust · Prototipo inicial · No conectado a ninguna máquina CNC</footer>
+<script>
+const form=document.getElementById('searchForm');
+const result=document.getElementById('result');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=document.getElementById('cota').value.trim();
+ if(!value || Number(value)<1){alert('Ingresa un número de cota válido.');return;}
+ result.classList.add('show');
+ if(value==='30'){
+  document.getElementById('resultTitle').textContent='Cota 30 · Registro de demostración';
+  document.getElementById('resultBody').innerHTML='<div class="details"><div class="detail"><small>Eje</small><strong>Z</strong></div><div class="detail"><small>Torreta</small><strong>1</strong></div><div class="detail"><small>Herramienta</small><strong>1</strong></div><div class="detail"><small>Ajuste ilustrativo</small><strong>+0.10 mm</strong></div></div>';
+ }else{
+  document.getElementById('resultTitle').textContent='Cota '+value+' no registrada';
+  document.getElementById('resultBody').textContent='Esta cota todavía no existe en la base de datos de demostración.';
+ }
+});
+form.addEventListener('reset',()=>result.classList.remove('show'));
+</script>
+</body>
+</html>
